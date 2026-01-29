@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recipe Explorer</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" class="loader"></div>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <h2 class="logo">🍴 Recipe Explorer</h2>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search recipes..."/>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Cook Something Delicious Today 👨‍🍳</h1>
+  <p>Discover amazing homemade recipes</p>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <button onclick="filterRecipes('All')">All</button>
+  <button onclick="filterRecipes('Veg')">🥗 Veg</button>
+  <button onclick="filterRecipes('Non-Veg')">🍗 Non-Veg</button>
+  <button onclick="filterRecipes('Dessert')">🍰 Desserts</button>
+</section>
+
+<!-- RECIPE GRID -->
+<section id="recipeContainer" class="recipe-container"></section>
+
+<!-- ADD RECIPE -->
+<section class="add-recipe">
+  <h2>Add Your Recipe</h2>
+  <input type="text" id="title" placeholder="Recipe Title" />
+  <input type="text" id="category" placeholder="Category (Veg/Non-Veg/Dessert)" />
+  <input type="file" id="imageUpload" accept="image/*" />
+  <textarea id="ingredients" placeholder="Ingredients"></textarea>
+  <textarea id="steps" placeholder="Steps"></textarea>
+  <button onclick="addRecipe()">Add Recipe</button>
+</section>
+
+<!-- MODAL -->
+<div id="recipeModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="modalTitle"></h2>
+    <p><strong>Category:</strong> <span id="modalCategory"></span></p>
+    <p><strong>Ingredients:</strong></p>
+    <p id="modalIngredients"></p>
+    <p><strong>Steps:</strong></p>
+    <p id="modalSteps"></p>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div>🏠 Home</div>
+  <div>🔥 Popular</div>
+  <div>➕ Add</div>
+  <div>❤️ Favorites</div>
+  <div>👤 Profile</div>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
